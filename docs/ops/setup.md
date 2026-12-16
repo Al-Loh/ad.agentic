@@ -2,19 +2,19 @@
 
 [Development roadmap](../../ROADMAP.md) · [External accounts](services.md) · [Staging and launch](release.md) · [Agent handoff](../../PROGRESS.md)
 
-**Start here.** The repo currently contains planning documents. There is no application to install yet. The first local demo uses simulated providers, a local database and a local email inbox. No paid accounts, customer keys, domain or VPS are needed to build it.
+**Start here.** Follow the [README](../../README.md) to install, typecheck and build the workspace. The starter apps require no credentials or running services. Later tickets add the local database, email inbox and simulated providers for the first demo.
 
 ## 1. What needs doing now?
 
 | Status | Who | Action | Ready when |
 | --- | --- | --- | --- |
 | Verified | Developer | Check the laptop tools below | All six commands print versions |
-| Baseline | Developer or coding agent | Start from the planning documents on `main` | The checkout contains the handbook, progress table, roadmap, setup guides and specs |
-| Open | Developer or coding agent | Begin [1.01 · Scaffold the workspace](../tasks/01-foundation.md#101-scaffold-the-workspace) | A clean install and build work with the pinned tools |
+| Verified | Developer or coding agent | [1.01 · Scaffold the workspace](../tasks/01-foundation.md#101-scaffold-the-workspace) | A clean install and build work with the pinned tools |
+| Next | Developer or coding agent | [1.02 · Make developer setup repeatable](../tasks/01-foundation.md#102-make-developer-setup-repeatable) | Running setup twice preserves local changes and CI checks pass |
 | In parallel | Founder | Start [Phase 0](../tasks/00-validation.md) with merchant interviews and eligibility checks | A short decision record lists evidence, blockers and fallbacks |
 | Later | Founder and developer | Create [test service accounts](services.md) as their milestones approach | Each integration passes its own readiness check |
 
-**Start Phase 1.** Read the [handbook](../../AGENTS.md) and [progress table](../../PROGRESS.md). Check the current branch and working tree before editing. From a fresh checkout of the planning baseline on `main`, run `git switch -c phase-1/foundation` once. If the branch already exists, resume it with `git switch phase-1/foundation`. Preserve existing user changes. Follow the [ticket completion order](../../AGENTS.md#ticket-completion-order) for each implementation commit.
+**Resume Phase 1.** Read the [handbook](../../AGENTS.md) and [progress table](../../PROGRESS.md). Check the current branch and working tree before editing. Resume `phase-1/foundation` and preserve existing user changes. Follow the [ticket completion order](../../AGENTS.md#ticket-completion-order) for each implementation commit.
 
 ## 2. Check the laptop
 
@@ -35,7 +35,7 @@ If Docker reports permission denied, test the same read-only command in your reg
 
 ### One-time project creation
 
-**For the developer implementing [ticket 1.01](../tasks/01-foundation.md#101-scaffold-the-workspace) only.** Run these commands once from the repository root in Bash. Check that `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml` and the seven destination folders are absent. If setup has already started, inspect what exists and resume only the missing steps. After the initial scaffold is committed, everyone uses [local startup](#3-local-startup-after-the-foundation-tickets).
+**Historical commands for [ticket 1.01](../tasks/01-foundation.md#101-scaffold-the-workspace).** The scaffold is complete. Use [local startup](#3-local-startup-after-the-foundation-tickets) on an existing checkout. The following Bash sequence was designed for the planning baseline with no root manifest, workspace file, lockfile or destination folders.
 
 | Part | What creates it |
 | --- | --- |
@@ -78,7 +78,7 @@ If Docker reports permission denied, test the same read-only command in your reg
 
 ## 3. Local startup after the foundation tickets
 
-> **Future command checklist.** The scripts and Compose services below are deliverables for Phase 1. Wait for the listed tickets before using these commands. The application will stay local unless you explicitly configure a different environment.
+> **Command checklist.** The frozen install is available now. Wait for the listed tickets before using later commands. The application will stay local unless you explicitly configure a different environment.
 
 | Order | From ticket | Command | Expected result |
 | --- | --- | --- | --- |

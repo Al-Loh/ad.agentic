@@ -1,17 +1,17 @@
 # ad.agentic progress & session handoff
 
-**Last updated:** 16 December 2026 · **Stage:** Planning complete, ready for Ticket 1.01
+**Last updated:** 16 December 2026 · **Stage:** Phase 1 underway, workspace scaffold verified
 
 ## Active session state
 
 | Field | Value |
 | --- | --- |
 | **Active phase** | [Phase 1 · Build a secure local foundation](docs/tasks/01-foundation.md) |
-| **Active branch** | `main` holds the planning baseline. Create `phase-1/foundation` from it before starting ticket 1.01 |
-| **Last completed ticket** | None (0 / 79 tickets completed) |
-| **Next coding ticket** | [1.01 · Scaffold the workspace](docs/tasks/01-foundation.md#101-scaffold-the-workspace) |
+| **Active branch** | `phase-1/foundation` |
+| **Last completed ticket** | [1.01 · Scaffold the workspace](docs/tasks/01-foundation.md#101-scaffold-the-workspace) (1 / 79 tickets completed) |
+| **Next coding ticket** | [1.02 · Make developer setup repeatable](docs/tasks/01-foundation.md#102-make-developer-setup-repeatable) |
 | **Parallel founder track** | [Phase 0 · Validate dependencies](docs/tasks/00-validation.md) (`0.01`, `0.03`, `0.05`) |
-| **Current blockers / gotchas** | No blocker for 1.01. Keep private founder notes excluded and all product integrations mocked or local. |
+| **Current blockers / gotchas** | No blocker for 1.02. Use Node.js 26.15.0 LTS and pnpm 12.28.0. Keep product integrations mocked or local. |
 
 **Starting a session** — Read [AGENTS.md](AGENTS.md), check this table and inspect the working tree. Open the [active phase file](docs/index.md#executable-tasks-docstasks), check the ticket's **Needs** and use the phase's **Reads** links and the ticket's own references to find relevant sections.
 
@@ -23,7 +23,7 @@
 
 ad.agentic is an international marketing workspace for small businesses. It brings product photo editing, writing, catalog management and social publishing together through task-specific AI tools. There is no general chatbot.
 
-The planning baseline is ready. Implementation has not started. The [documentation map](docs/index.md) lists the specs and runbooks. The [roadmap](ROADMAP.md) links to ten phase task files in `docs/tasks/`. [Local setup](docs/ops/setup.md) separates verified local tools from commands that will be added during Phase 1.
+The [workspace](README.md) installs from a frozen lockfile and passes strict typechecking and builds. It includes the React and Fastify starters, a worker entry point and four shared packages. See the [documentation map](docs/index.md), [roadmap](ROADMAP.md) and [local setup](docs/ops/setup.md) for the remaining Phase 1 work.
 
 ## Where we stand
 
@@ -37,19 +37,19 @@ The planning baseline is ready. Implementation has not started. The [documentati
 | AI providers | Provisional | [Provider research](docs/specs/ai-providers.md). GPT-6 Luna for writing and pay-as-you-go fal.ai hybrid pipeline (Bria RMBG / BiRefNet + FLUX.1 Fill [pro] + local pixel-lock composite) for images, with Photoroom Plus and Vertex AI / Gemini as benchmarks. Working rates are 2 credits cutout, 4 AI aspect-ratio outpaint, 8 standard background replacement and 16–20 premium scenes (with 1 free retry on flagged masks). |
 | UI/UX and branding | Agreed | [UI/UX specification](docs/specs/ui-ux.md). Editorial Studio × Precision Commerce (Light-first + optional Dark mode, Indigo accent, top header only when logged out, collapsible left sidebar + utility bar when logged in, RTL `dir="auto"` support). |
 | Engineering standards and agent instructions | Agreed | [Agent handbook](AGENTS.md) and [Engineering](docs/specs/engineering.md). Strict monorepo boundaries, 6 clean code patterns (Ports & Adapters, `TaskRegistry`, thin routes, `withTenantTx`, state machines, typed errors) and mandatory verification gates. |
-| Development backlog | Ready | 79 open tickets with prerequisites, module scope and acceptance checks. |
+| Development backlog | In progress | 78 open tickets with prerequisites, module scope and acceptance checks. |
 
 ## Next actions
 
 | Owner | First action | Evidence |
 | --- | --- | --- |
 | Founder | [0.01 · Recruit pilot merchants](docs/tasks/00-validation.md#001-recruit-five-pilot-merchants) and [0.03 · Check payments](docs/tasks/00-validation.md#003-qualify-checkout-and-settlement) | Anonymized pilot baseline and merchant eligibility status |
-| Coding agent | [1.01 · Scaffold the workspace](docs/tasks/01-foundation.md#101-scaffold-the-workspace) | Clean install, strict typecheck and build |
+| Coding agent | [1.02 · Make developer setup repeatable](docs/tasks/01-foundation.md#102-make-developer-setup-repeatable) | Repeatable setup, safe config validation, import checks and CI |
 | Integration developer | [0.05 · Provider privacy and rights](docs/tasks/00-validation.md#005-verify-provider-privacy-and-rights) | Verified routes or explicitly disabled services |
 
-**Recommended first coding prompt**
+**Recommended next coding prompt**
 
-> Read AGENTS.md, PROGRESS.md, docs/ops/setup.md and ticket 1.01 in docs/tasks/01-foundation.md. Implement only that ticket on `phase-1/foundation`. Follow the one-time pnpm commands in docs/ops/setup.md. Use the official Vite and Fastify TypeScript generators through pnpm create. Never handwrite the scaffold. Record the generator commands and versions. Verify the workspace list, clean install, import boundaries, typecheck and build. Follow the ticket completion order in AGENTS.md, including the evidence and PROGRESS.md updates in the same commit. Report files changed, verification results and any blockers. Keep product integrations offline.
+> Implement only ticket 1.02 on `phase-1/foundation`. Follow AGENTS.md and the setup guide. Use the existing workspace and preserve the Fastify starter test coverage as you introduce Vitest and Biome. Verify setup twice, test config failures and forbidden imports, and commit the evidence and progress update with the verified work. Keep product integrations offline.
 
 **First product milestone** · [2.04 · Mock image edit](docs/tasks/02-studio.md#204-demonstrate-one-complete-image-edit). Keep the [review findings](docs/archive/planning-review.md) available when planning live integrations. The design checklist below records agreed specifications. The screens and prototypes still need to be built and tested.
 

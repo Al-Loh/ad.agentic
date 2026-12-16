@@ -17,7 +17,12 @@ Follow the [one-time pnpm commands](../ops/setup.md#one-time-project-creation). 
 
 Pin a compatible Node LTS and exact pnpm version. Adapt generated scripts to pnpm. Add strict TypeScript, workspace references, minimal buildable entry points, ignore rules and README. Provide root build and typecheck scripts. Generate one root lockfile with pnpm. Leave database access, auth and product features for later tickets. Avoid bundling credentials or private notes.
 
-- [ ] **Verify** · `pnpm -r list --depth -1` shows the private root, three apps and four private shared packages. From an empty dependency cache a clean checkout installs with the frozen lockfile, typechecks and builds. No app needs a production credential.
+- [x] **Verify** · `pnpm -r list --depth -1` shows the private root, three apps and four private shared packages. From an empty dependency cache a clean checkout installs with the frozen lockfile, typechecks and builds. No app needs a production credential.
+  - **16 December 2026** · Node.js 26.15.0 LTS, pnpm 12.28.0, TypeScript 7.0.2. Used the [one-time commands](../ops/setup.md#one-time-project-creation) including `pnpm init --bare --no-init-package-manager`, `pnpm config set --location=project --json packages '["apps/*","packages/*"]'`, `pnpm pkg` and `pnpm exec tsc --init` for missing configs.
+  - `pnpm create vite@9.4.1 apps/web --template react-ts --no-interactive` and `pnpm --dir apps create fastify@5.0.0 api --lang=ts` produced the React and Fastify starters. The sandbox blocked Fastify CLI 7.4.1 during its internal initialization. Preserved the partial output outside the repo and reran the same generator in an empty destination.
+  - `pnpm install` generated the single root lockfile. In a disposable checkout with the ticket files and empty home, cache and store, `pnpm install --frozen-lockfile --store-dir <empty-store>` downloaded 159 packages, reused zero and preserved the lockfile checksum. `pnpm -r list --depth -1` showed all eight private entries. `pnpm typecheck` and `pnpm build` passed without credentials.
+  - Checked strict mode with `pnpm exec tsc --showConfig`, compared manifests and project references, and verified Node resolution for all seven projects. A temporary web import probe accepted contracts and rejected db, domain and adapters (TS2882). A null assignment failed strict checking (TS2322). Removed the probe and reran typecheck and build successfully.
+  - `pnpm --dir apps/web lint` passed with zero warnings or errors. `pnpm --dir apps/api test` passed all three starter tests. The web and API dev servers and compiled API returned HTTP 200 on loopback. `pnpm --dir apps/worker start` exited cleanly without running jobs.
 
 ### 1.02 Make developer setup repeatable
 

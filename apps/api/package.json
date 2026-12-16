@@ -1,0 +1,30 @@
+{
+  "name": "@ad-agentic/api",
+  "version": "1.0.0",
+  "description": "This project was bootstrapped with Fastify-CLI.",
+  "main": "dist/app.js",
+  "private": true,
+  "dependencies": {
+    "@ad-agentic/adapters": "workspace:*",
+    "@ad-agentic/contracts": "workspace:*",
+    "@ad-agentic/db": "workspace:*",
+    "@ad-agentic/domain": "workspace:*",
+    "@fastify/autoload": "^6.0.0",
+    "@fastify/sensible": "^6.0.0",
+    "fastify": "^5.0.0",
+    "fastify-cli": "^7.4.1",
+    "fastify-plugin": "^5.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "watch:ts": "tsc -b -w",
+    "start": "pnpm run build && fastify start -a 127.0.0.1 -l info dist/app.js",
+    "dev": "pnpm run build && concurrently -k -n TypeScript,App \"pnpm run watch:ts\" \"pnpm run dev:start\"",
+    "dev:start": "fastify start -a 127.0.0.1 --ignore-watch=.ts$ -w -l info -P dist/app.js",
+    "test": "tsc -b test && node --experimental-test-coverage --test \"test/**/*.test.ts\""
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "module",
+  "name": "@ad-agentic/worker",
+  "private": true,
+  "dependencies": {
+    "@ad-agentic/adapters": "workspace:*",
+    "@ad-agentic/contracts": "workspace:*",
+    "@ad-agentic/db": "workspace:*",
+    "@ad-agentic/domain": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/index.js"
+  }
+}

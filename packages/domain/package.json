@@ -1,0 +1,14 @@
+{
+  "type": "module",
+  "name": "@ad-agentic/domain",
+  "private": true,
+  "dependencies": {
+    "@ad-agentic/contracts": "workspace:*",
+    "@ad-agentic/db": "workspace:*"
+  },
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b"
+  }
+}

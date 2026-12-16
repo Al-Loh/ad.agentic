@@ -2,7 +2,7 @@
 
 [Progress](PROGRESS.md) · [Docs map](docs/index.md) · [Product](docs/specs/product.md) · [Catalog](docs/specs/catalog.md) · [Engineering](docs/specs/engineering.md) · [Original brief](docs/archive/original-prompt.md)
 
-**Ready for detailed implementation.** Start with [local setup](docs/ops/setup.md). The founder can begin [merchant and account checks](docs/tasks/00-validation.md) while the first coding agent works on [1.01 · Scaffold the workspace](docs/tasks/01-foundation.md#101-scaffold-the-workspace). All tickets are open.
+**Phase 1 is underway.** Start with [local setup](docs/ops/setup.md) and check [progress](PROGRESS.md) for the active ticket. The founder can run [merchant and account checks](docs/tasks/00-validation.md) in parallel.
 
 ## Build order
 

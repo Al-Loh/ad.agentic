@@ -1,0 +1,10 @@
+{
+  "type": "module",
+  "name": "@ad-agentic/contracts",
+  "private": true,
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b"
+  }
+}

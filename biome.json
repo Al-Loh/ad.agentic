@@ -71,13 +71,6 @@
                       "**/apps/**",
                       "**/.env*",
                       "**/scripts/**",
-                      "**/../api/**",
-                      "**/../web/**",
-                      "**/../worker/**",
-                      "**/../contracts/**",
-                      "**/../db/**",
-                      "**/../domain/**",
-                      "**/../adapters/**",
                       "@ad-agentic/*/**"
                     ],
                     "message": "Use a declared workspace dependency and its public entry point."
@@ -117,13 +110,6 @@
                       "**/apps/**",
                       "**/.env*",
                       "**/scripts/**",
-                      "**/../api/**",
-                      "**/../web/**",
-                      "**/../worker/**",
-                      "**/../contracts/**",
-                      "**/../db/**",
-                      "**/../domain/**",
-                      "**/../adapters/**",
                       "@ad-agentic/*/**"
                     ],
                     "message": "Use a declared workspace dependency and its public entry point."

@@ -45,8 +45,10 @@ test('setup preserves overrides and comments, fills gaps and keeps secrets separ
     '# custom\nPUBLIC_ORIGIN=http://localhost:5011\nLOCAL_ONLY=keep\n',
   )
   expect(parseEnv(publicSettings).INTEGRATION_MODE).toBe('mock')
-  const auth = parseEnv(readFileSync(api, 'utf8')).BETTER_AUTH_SECRET
+  const apiSettings = readFileSync(api, 'utf8')
+  const auth = parseEnv(apiSettings).BETTER_AUTH_SECRET
   const key = parseEnv(readFileSync(worker, 'utf8')).WORKER_ENCRYPTION_KEY
+  expect(apiSettings.match(/^BETTER_AUTH_SECRET=/gm)).toHaveLength(1)
   expect(auth).toMatch(/^[A-Za-z0-9_-]{43}$/)
   expect(key).toMatch(/^[A-Za-z0-9_-]{43}$/)
   expect(auth).not.toBe(key)
@@ -68,6 +70,14 @@ test('setup refuses to follow a symlink for credentials', () => {
   symlinkSync(target, api)
   expect(() => prepareLocalConfig(root)).toThrow()
   expect(readFileSync(target, 'utf8')).toBe('unchanged')
+})
+
+test('setup rejects process secrets placed in the shared root env file', () => {
+  for (const key of ['BETTER_AUTH_SECRET', 'WORKER_ENCRYPTION_KEY']) {
+    const { root, shared } = workspace()
+    writeFileSync(shared, `${key}=${randomBytes(32).toString('base64url')}\n`)
+    expect(() => prepareLocalConfig(root)).toThrow('Keep process secrets out of .env.local')
+  }
 })
 
 test('web accepts only a loopback origin and returns no server settings', () => {

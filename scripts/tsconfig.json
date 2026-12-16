@@ -4,9 +4,8 @@
     "rootDir": "..",
     "types": ["node"],
     "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true
+    "allowImportingTsExtensions": true
   },
-  "include": ["*.ts", "../apps/web/config.ts"],
+  "include": ["*.ts", "../apps/web/config.ts", "../vitest.config.ts"],
   "references": [{ "path": "../apps/api" }, { "path": "../apps/worker" }]
 }

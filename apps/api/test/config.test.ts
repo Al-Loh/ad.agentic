@@ -13,6 +13,13 @@ test('API production checks report missing and malformed fields without values',
   expect(() =>
     loadApiConfig({ ...env, PUBLIC_ORIGIN: 'not-a-url', BETTER_AUTH_SECRET: 'sensitive' }),
   ).toThrow(/^Invalid API configuration for PUBLIC_ORIGIN, BETTER_AUTH_SECRET$/)
+  expect(() =>
+    loadApiConfig({
+      ...env,
+      PUBLIC_ORIGIN: 'https://app.example.com',
+      BETTER_AUTH_SECRET: ` ${randomBytes(32).toString('base64url')} `,
+    }),
+  ).toThrow(/^Invalid API configuration for BETTER_AUTH_SECRET$/)
   const settings = { ...env, BETTER_AUTH_SECRET: randomBytes(32).toString('base64url') }
   expect(() => loadApiConfig({ ...settings, PUBLIC_ORIGIN: 'http://localhost:5173' })).toThrow(
     /HTTPS/,
@@ -26,4 +33,8 @@ test('API production checks report missing and malformed fields without values',
     )
   }
   expect(() => loadApiConfig({ ...valid, INTEGRATION_MODE: 'live' })).toThrow(/INTEGRATION_MODE/)
+})
+
+test('workspace packages resolve from source before build', async () => {
+  expect(await import('@ad-agentic/contracts')).toBeDefined()
 })

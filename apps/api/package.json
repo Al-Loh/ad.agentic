@@ -17,17 +17,17 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "concurrently": "^9.0.0",
-    "vitest": "5.1.2"
+    "vitest": "^5.1.2"
   },
   "type": "module",
   "scripts": {
     "build": "tsc -b",
     "watch:ts": "tsc -b -w",
-    "start": "pnpm run build && fastify start -a 127.0.0.1 -l info dist/app.js",
+    "start": "fastify start -a 127.0.0.1 -l info dist/app.js",
     "dev": "pnpm run build && concurrently -k -n TypeScript,App \"pnpm run watch:ts\" \"pnpm run dev:start\"",
     "dev:start": "pnpm --env-file=../../.env.local --env-file=.env.local exec fastify start -a 127.0.0.1 --ignore-watch=.ts$ -w -l info -P dist/app.js",
-    "test": "vitest run --coverage"
+    "test": "vitest run --config ../../vitest.config.ts --coverage"
   }
 }

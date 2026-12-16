@@ -4,9 +4,10 @@ import {
   constants,
   fchmodSync,
   fstatSync,
+  ftruncateSync,
   openSync,
   readFileSync,
-  writeFileSync,
+  writeSync,
 } from 'node:fs'
 import { createServer } from 'node:net'
 import { join } from 'node:path'
@@ -15,11 +16,22 @@ import { loadApiConfig } from '../apps/api/src/config.ts'
 import { loadWebConfig } from '../apps/web/config.ts'
 import { loadWorkerConfig } from '../apps/worker/src/config.ts'
 
-function fillMissing(path: string, template: string) {
-  const defaults = parseEnv(
+function readTemplate(template: string) {
+  return parseEnv(
     readFileSync(new URL(`../config/${template}.env.example`, import.meta.url), 'utf8'),
   )
-  const flags = constants.O_RDWR | constants.O_CREAT | constants.O_APPEND | constants.O_NOFOLLOW
+}
+
+function fillEmptyLine(content: string, key: string, value: string) {
+  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const pattern = new RegExp(`^(${escaped}=)[ \\t]*$`, 'm')
+  if (!pattern.test(content)) return null
+  return content.replace(pattern, `$1${value}`)
+}
+
+function fillMissing(path: string, template: string) {
+  const defaults = readTemplate(template)
+  const flags = constants.O_RDWR | constants.O_CREAT | constants.O_NOFOLLOW
   const fd = openSync(path, flags, 0o600)
   try {
     const stat = fstatSync(fd)
@@ -27,17 +39,28 @@ function fillMissing(path: string, template: string) {
     if (stat.mode & 0o077) fchmodSync(fd, 0o600)
     const original = readFileSync(fd, 'utf8')
     const env = parseEnv(original)
-    const additions = []
+    let updated = original
+    const additions: string[] = []
     for (const [key, value] of Object.entries(defaults)) {
       if (env[key]?.trim()) continue
       // Empty template values are credentials, generated independently on this machine.
       const next = value || randomBytes(32).toString('base64url')
-      additions.push(`${key}=${next}\n`)
+      const replaced = fillEmptyLine(updated, key, next)
+      if (replaced !== null) {
+        updated = replaced
+      } else {
+        additions.push(`${key}=${next}\n`)
+      }
     }
-    const separator = original && !original.endsWith('\n') ? '\n' : ''
-    const suffix = separator + additions.join('')
-    if (additions.length) writeFileSync(fd, suffix)
-    return parseEnv(original + suffix)
+    if (additions.length) {
+      const separator = updated && !updated.endsWith('\n') ? '\n' : ''
+      updated += separator + additions.join('')
+    }
+    if (updated !== original) {
+      ftruncateSync(fd, 0)
+      writeSync(fd, updated, 0, 'utf8')
+    }
+    return parseEnv(updated)
   } finally {
     closeSync(fd)
   }
@@ -49,8 +72,23 @@ function servicePort(value: string | undefined) {
   return port
 }
 
+function privateSecretKeys() {
+  const keys = new Set<string>()
+  for (const template of ['api', 'worker']) {
+    for (const [key, value] of Object.entries(readTemplate(template))) {
+      if (!value?.trim()) keys.add(key)
+    }
+  }
+  return keys
+}
+
 export function prepareLocalConfig(root: string) {
   const shared = fillMissing(join(root, '.env.local'), 'local')
+  for (const key of privateSecretKeys()) {
+    if (Object.hasOwn(shared, key)) {
+      throw new Error('Keep process secrets out of .env.local')
+    }
+  }
   const web = loadWebConfig(shared)
   const api = loadApiConfig({ ...shared, ...fillMissing(join(root, 'apps/api/.env.local'), 'api') })
   loadWorkerConfig({ ...shared, ...fillMissing(join(root, 'apps/worker/.env.local'), 'worker') })
@@ -84,10 +122,9 @@ if (import.meta.main) {
       console.log(`${service}  ${address}  ${available ? 'available' : 'unavailable'}`)
       if (!available) process.exitCode = 1
     }
-  } catch {
-    console.error(
-      'Local setup failed. Check development mode, file permissions, mock mode, distinct ports and local config against config/*.env.example.',
-    )
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : 'Unknown error'
+    console.error(`Local setup failed: ${detail}`)
     process.exitCode = 1
   }
 }

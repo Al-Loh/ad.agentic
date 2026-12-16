@@ -12,7 +12,10 @@ const apiConfig = z.object({
   PUBLIC_ORIGIN: z
     .url({ protocol: /^https?$/ })
     .refine((value) => URL.parse(value)?.origin === value),
-  BETTER_AUTH_SECRET: z.string().trim().min(32),
+  BETTER_AUTH_SECRET: z
+    .string()
+    .min(32)
+    .refine((value) => value.trim() === value),
 })
 
 export function loadApiConfig(env: NodeJS.ProcessEnv) {

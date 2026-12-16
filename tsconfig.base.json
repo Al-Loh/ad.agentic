@@ -7,6 +7,7 @@
     "types": [],
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
+    "erasableSyntaxOnly": true,
     "moduleDetection": "force",
     "strict": true,
     "noUncheckedIndexedAccess": true,

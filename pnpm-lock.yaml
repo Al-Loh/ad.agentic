@@ -232,13 +232,13 @@ importers:
         version: 4.6.7
     devDependencies:
       '@vitest/coverage-v8':
-        specifier: 5.1.2
+        specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
       concurrently:
         specifier: ^9.0.0
         version: 9.2.5
       vitest:
-        specifier: 5.1.2
+        specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(vite@8.4.3(@types/node@26.6.12))
 
   apps/web:

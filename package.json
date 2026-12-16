@@ -7,11 +7,17 @@
     "node": "26.15.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
     "@types/node": "^26.6.12",
-    "typescript": "~7.0.2"
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "typecheck": "tsc -b --emitDeclarationOnly",
-    "build": "pnpm -r run build"
+    "build": "pnpm -r run build",
+    "setup:local": "node scripts/setup-local.ts",
+    "check:boundaries": "node scripts/check-dependencies.ts && biome lint --error-on-warnings apps packages",
+    "lint": "biome ci --error-on-warnings && node scripts/check-dependencies.ts",
+    "test": "vitest run"
   }
 }

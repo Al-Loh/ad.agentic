@@ -1,0 +1,143 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs,json,jsonc,css,html,yaml,yml}",
+      "!!**/node_modules",
+      "!!**/dist",
+      "!!**/coverage",
+      "!!**/FOUNDER_NOTES.md",
+      "!!**/.env*"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "asNeeded"
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "suspicious": {
+        "noExplicitAny": "error"
+      },
+      "correctness": {
+        "noUndeclaredDependencies": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["apps/web/src/**", "packages/contracts/src/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noNodejsModules": "error"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/**", "packages/**", "!packages/domain/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/packages/**",
+                      "**/apps/**",
+                      "**/.env*",
+                      "**/scripts/**",
+                      "**/../api/**",
+                      "**/../web/**",
+                      "**/../worker/**",
+                      "**/../contracts/**",
+                      "**/../db/**",
+                      "**/../domain/**",
+                      "**/../adapters/**",
+                      "@ad-agentic/*/**"
+                    ],
+                    "message": "Use a declared workspace dependency and its public entry point."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useHookAtTopLevel": "error"
+          },
+          "style": {
+            "useComponentExportOnlyModules": "error"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/domain/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/packages/**",
+                      "**/apps/**",
+                      "**/.env*",
+                      "**/scripts/**",
+                      "**/../api/**",
+                      "**/../web/**",
+                      "**/../worker/**",
+                      "**/../contracts/**",
+                      "**/../db/**",
+                      "**/../domain/**",
+                      "**/../adapters/**",
+                      "@ad-agentic/*/**"
+                    ],
+                    "message": "Use a declared workspace dependency and its public entry point."
+                  },
+                  {
+                    "group": ["http", "https", "http2", "node:http", "node:https", "node:http2"],
+                    "message": "Keep HTTP types out of domain code."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -31,7 +31,11 @@ Pin a compatible Node LTS and exact pnpm version. Adapt generated scripts to pnp
 
 Add Biome, Vitest, dependency boundary checks, a typed config loader per process and `pnpm setup:local`. Generate missing local secrets safely. Wire typecheck, lint, test and build into CI now. Extend checks as each service lands.
 
-- [ ] **Verify** · Running setup twice preserves local changes. Missing required production values fail without disclosing them. Test a forbidden frontend import and an explicit any. All initial checks pass.
+- [x] **Verify** · Running setup twice preserves local changes. Missing required production values fail without disclosing them. Test a forbidden frontend import and an explicit any. All initial checks pass.
+  - **16 December 2026** · Added Biome 2.6.11, Vitest 5.1.2 and Zod 4.6.7. In a clean copy without local config, `pnpm install --offline --frozen-lockfile` using the populated store, `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` passed. The [GitHub Actions workflow](../../.github/workflows/ci.yml) runs the same checks with a frozen install. Hosted execution awaits a push.
+  - Ran `pnpm setup:local` twice in a disposable workspace. Custom ports, comments and both generated keys remained byte-identical. All three ignored files had mode `0600`. Setup printed addresses without secrets and returned exit 1 for a busy port. The web and API dev commands returned HTTP 200 on custom loopback ports. `pnpm --dir apps/worker dev` ran in mock mode.
+  - Production `pnpm --dir apps/api start` and `pnpm --dir apps/worker start` each failed with missing or malformed required secrets. Output named the invalid field without either test value. A web build with injected test markers contained none of them.
+  - `pnpm check:boundaries` passed and rejected temporary probes for a web import of `@ad-agentic/db`, relative cross-package imports, Node modules in the browser, HTTP in domain code and explicit `any`. `pnpm test` passed 12 tests in 7 files. `pnpm --dir apps/api test` passed all 5 API tests with 100% statement, branch, function and line coverage. `pnpm --dir apps/web lint` passed.
 
 ### 1.03 Start isolated local services
 

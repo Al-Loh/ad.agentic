@@ -13,10 +13,13 @@
     "@fastify/sensible": "^6.0.0",
     "fastify": "^5.0.0",
     "fastify-cli": "^7.4.1",
-    "fastify-plugin": "^5.0.0"
+    "fastify-plugin": "^5.0.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "concurrently": "^9.0.0"
+    "@vitest/coverage-v8": "5.1.2",
+    "concurrently": "^9.0.0",
+    "vitest": "5.1.2"
   },
   "type": "module",
   "scripts": {
@@ -24,7 +27,7 @@
     "watch:ts": "tsc -b -w",
     "start": "pnpm run build && fastify start -a 127.0.0.1 -l info dist/app.js",
     "dev": "pnpm run build && concurrently -k -n TypeScript,App \"pnpm run watch:ts\" \"pnpm run dev:start\"",
-    "dev:start": "fastify start -a 127.0.0.1 --ignore-watch=.ts$ -w -l info -P dist/app.js",
-    "test": "tsc -b test && node --experimental-test-coverage --test \"test/**/*.test.ts\""
+    "dev:start": "pnpm --env-file=../../.env.local --env-file=.env.local exec fastify start -a 127.0.0.1 --ignore-watch=.ts$ -w -l info -P dist/app.js",
+    "test": "vitest run --coverage"
   }
 }

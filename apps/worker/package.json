@@ -6,10 +6,12 @@
     "@ad-agentic/adapters": "workspace:*",
     "@ad-agentic/contracts": "workspace:*",
     "@ad-agentic/db": "workspace:*",
-    "@ad-agentic/domain": "workspace:*"
+    "@ad-agentic/domain": "workspace:*",
+    "zod": "^4.6.7"
   },
   "scripts": {
     "build": "tsc -b",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "dev": "pnpm run build && pnpm --env-file=../../.env.local --env-file=.env.local exec node dist/index.js"
   }
 }

@@ -2,7 +2,7 @@
 
 [Development roadmap](../../ROADMAP.md) · [External accounts](services.md) · [Staging and launch](release.md) · [Agent handoff](../../PROGRESS.md)
 
-**Start here.** Follow the [README](../../README.md) to install, typecheck and build the workspace. The starter apps require no credentials or running services. Later tickets add the local database, email inbox and simulated providers for the first demo.
+**Start here.** Follow the [README](../../README.md) to install and verify the workspace. Run `pnpm setup:local` before starting the apps. The command generates local credentials. Later tickets add the database, email inbox and storage services.
 
 ## 1. What needs doing now?
 
@@ -10,7 +10,8 @@
 | --- | --- | --- | --- |
 | Verified | Developer | Check the laptop tools below | All six commands print versions |
 | Verified | Developer or coding agent | [1.01 · Scaffold the workspace](../tasks/01-foundation.md#101-scaffold-the-workspace) | A clean install and build work with the pinned tools |
-| Next | Developer or coding agent | [1.02 · Make developer setup repeatable](../tasks/01-foundation.md#102-make-developer-setup-repeatable) | Running setup twice preserves local changes and CI checks pass |
+| Verified locally | Developer or coding agent | [1.02 · Make developer setup repeatable](../tasks/01-foundation.md#102-make-developer-setup-repeatable) | Running setup twice preserves local changes and CI commands pass |
+| Next | Developer or coding agent | [1.03 · Start isolated local services](../tasks/01-foundation.md#103-start-isolated-local-services) | Local storage, mail and separate development and test databases start reliably |
 | In parallel | Founder | Start [Phase 0](../tasks/00-validation.md) with merchant interviews and eligibility checks | A short decision record lists evidence, blockers and fallbacks |
 | Later | Founder and developer | Create [test service accounts](services.md) as their milestones approach | Each integration passes its own readiness check |
 
@@ -78,7 +79,7 @@ If Docker reports permission denied, test the same read-only command in your reg
 
 ## 3. Local startup after the foundation tickets
 
-> **Command checklist.** The frozen install is available now. Wait for the listed tickets before using later commands. The application will stay local unless you explicitly configure a different environment.
+> **Command checklist.** The frozen install and local setup are available now. Wait for the listed tickets before using later commands. The application runs in mock mode.
 
 | Order | From ticket | Command | Expected result |
 | --- | --- | --- | --- |
@@ -89,7 +90,9 @@ If Docker reports permission denied, test the same read-only command in your reg
 | 5 | [1.07](../tasks/01-foundation.md#107-start-the-worker-and-local-stack) | `pnpm dev` | Starts web, API and worker in the foreground |
 | 6 | [1.20](../tasks/01-foundation.md#120-verify-a-clean-installation) | `pnpm test:e2e` | Runs isolated browser checks using the documented test environment |
 
-**Daily use.** Once installed, start the local services, apply any new migrations and run `pnpm dev`. Open the web address shown in the terminal. Press Ctrl+C to stop the apps and run `docker compose stop` to pause the services while retaining local data.
+**Current setup.** The [local configuration guide](../../README.md#local-configuration) lists all three ignored files. Setup checks port availability before services start. It does not start services or confirm readiness. Use the [per-app commands](../../README.md#local-commands) until ticket 1.07.
+
+**Daily use after 1.07.** Start the local services, apply any new migrations and run `pnpm dev`. Open the web address shown in the terminal. Press Ctrl+C to stop the apps and run `docker compose stop` to pause the services while retaining local data.
 
 **Suggested local addresses** are configurable defaults for the foundation tasks. Bind host ports to loopback. Use the browser-facing web origin for cookies and callbacks.
 
@@ -106,8 +109,8 @@ CachyOS is outside the [official Playwright Linux list](https://playwright.dev/d
 
 ## 4. Configuration checklist for the developer
 
-- [ ] Publish a placeholder-only configuration template. The local setup command generates missing random credentials without printing them, preserves existing settings and defaults to mock integrations.
-- [ ] Give the web app the public origin and safe feature flags only. Use same-origin API paths. Keep all secrets out of browser builds.
+- [x] Publish [placeholder-only configuration templates](../../config/). The local setup command generates missing random credentials without printing them, preserves existing settings and defaults to mock integrations.
+- [x] Give Vite only the public origin for local development and disable automatic browser environment injection. Keep browser requests same-origin as endpoints land.
 - [ ] Configure Fastify's [Better Auth secret](https://better-auth.com/docs/installation), trusted origin, local database role and verification email transport. Generate a separate high-entropy secret for each environment and keep it stable across restarts.
 - [ ] Give migrations their own role. Give the API and worker restricted database roles. Use an isolated test database and reject tests pointed at a shared or production database.
 - [ ] Configure private quarantine and approved asset storage. Use test-only encryption material locally. Keep customer credential decryption in the worker.
@@ -116,16 +119,16 @@ CachyOS is outside the [official Playwright Linux list](https://playwright.dev/d
 
 ## 5. Verify a working local installation
 
-Once implemented, run the checks below from the repo root. The test harness should migrate its own disposable database.
+Run these checks from the repo root. They also run in the [CI workflow](../../.github/workflows/ci.yml). The test harness will migrate its own disposable database once database support lands.
 
 ```sh
 pnpm typecheck
 pnpm lint
 pnpm test
-pnpm openapi:check
 pnpm build
-pnpm test:e2e
 ```
+
+Ticket 1.05 adds `pnpm openapi:check` and ticket 1.20 adds `pnpm test:e2e`.
 
 The [first product demo](../tasks/02-studio.md#204-demonstrate-one-complete-image-edit) adds a visible check. Sign up, verify in the local inbox, create a workspace and product, upload a test photo, confirm an eight-credit mock edit and download it. The balance moves from 50 to 42 once. A repeat delivery must leave it at 42. A different workspace must be denied access.
 
